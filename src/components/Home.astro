@@ -30,11 +30,11 @@ let prev = 0;
     <span class="mono" style="font-size:13px;color:var(--mute)"><span id="cuenta">{proyectos.length}</span> {s.de} {proyectos.length} · {rango}</span>
   </div>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:28px 0 32px">
-    <div role="group" aria-label={s.filtrar} style="display:flex;flex-wrap:wrap;gap:8px">
+    <div role="group" aria-label={s.filtrar} style="display:flex;flex-wrap:wrap;gap:4px 22px">
       {filtros.map(([k, label, n]) => (
-        <button type="button" class="btn" data-filtro={k} aria-pressed={k === '*' ? 'true' : 'false'}>
+        <button type="button" class="fil" data-filtro={k} aria-pressed={k === '*' ? 'true' : 'false'}>
           {k !== '*' && <span class="dot" aria-hidden="true" style={`background:${TIPOS[k].color}`}></span>}
-          {label} <span style="opacity:.7">{n}</span>
+          {label} <span class="n">{n}</span>
         </button>
       ))}
     </div>
@@ -46,10 +46,10 @@ let prev = 0;
 
   <div id="grilla" class="grid">
     {proyectos.map((x, i) => (
-      <a class="card" href={`${p}/proyectos/${x.id}/`} data-tipo={x.data.tipo}>
+      <a class="card" href={`${p}/proyectos/${x.id}/`} data-tipo={x.data.tipo} style={`--c:${TIPOS[x.data.tipo].color}`}>
         <div class="box">
           <Image src={x.data.portada} alt="" widths={[300, 570]} sizes="(max-width: 600px) 50vw, 240px" loading={i < 12 ? 'eager' : 'lazy'} />
-          <span class="tint" aria-hidden="true" style={`background:${TIPOS[x.data.tipo].color}`}></span>
+          <span class="bar" aria-hidden="true"></span>
         </div>
         <div class="meta"><span class="ttl">{titulo(x.data)}</span><span class="y">{x.data.year}</span></div>
         <span class="ty">{TIPOS[x.data.tipo][lang].toUpperCase()}</span>
