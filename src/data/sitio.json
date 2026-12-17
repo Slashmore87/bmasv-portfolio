@@ -7,10 +7,22 @@
     "whatsapp": "https://api.whatsapp.com/send?phone=56942334333"
   },
   "redes": [
-    { "nombre": "Instagram", "url": "https://www.instagram.com/bmasv.cl/" },
-    { "nombre": "LinkedIn", "url": "https://www.linkedin.com/company/b-v-arquitectos" },
-    { "nombre": "Facebook", "url": "https://web.facebook.com/bmasv" },
-    { "nombre": "WhatsApp", "url": "https://api.whatsapp.com/send?phone=56942334333" }
+    {
+      "nombre": "Instagram",
+      "url": "https://www.instagram.com/bmasv.cl/"
+    },
+    {
+      "nombre": "LinkedIn",
+      "url": "https://www.linkedin.com/company/b-v-arquitectos"
+    },
+    {
+      "nombre": "Facebook",
+      "url": "https://web.facebook.com/bmasv"
+    },
+    {
+      "nombre": "WhatsApp",
+      "url": "https://api.whatsapp.com/send?phone=56942334333"
+    }
   ],
   "equipo": [
     {
@@ -33,15 +45,46 @@
     }
   ],
   "dossiers": [
-    { "nombre": "Dossier Arquitectura", "nombre_en": "Architecture portfolio", "url": "/_include/img/work/pdf/dossier arq_raster.pdf" },
-    { "nombre": "Dossier Asesorías", "nombre_en": "Consulting portfolio", "url": "/_include/img/work/pdf/dossier ee_raster.pdf" },
-    { "nombre": "Dossier Visualizaciones", "nombre_en": "Visualisation portfolio", "url": "/_include/img/work/pdf/dossier renders_raster.pdf" }
+    {
+      "nombre": "Dossier Arquitectura",
+      "nombre_en": "Architecture portfolio",
+      "url": "/_include/img/work/pdf/dossier arq_raster.pdf"
+    },
+    {
+      "nombre": "Dossier Asesorías",
+      "nombre_en": "Consulting portfolio",
+      "url": "/_include/img/work/pdf/dossier ee_raster.pdf"
+    },
+    {
+      "nombre": "Dossier Visualizaciones",
+      "nombre_en": "Visualisation portfolio",
+      "url": "/_include/img/work/pdf/dossier renders_raster.pdf"
+    }
   ],
   "alianzas": [
-    { "nombre": "FPAI", "logo": "/_include/img/fpai.png" },
-    { "nombre": "CHEB Arquitectos", "logo": "/_include/img/cheb.png" },
-    { "nombre": "Tamarugo", "logo": "/_include/img/tamarugo.png" },
-    { "nombre": "Arquicon", "logo": "/_include/img/arquicon.png" },
-    { "nombre": "PLA", "logo": "/_include/img/pla.png" }
+    {
+      "nombre": "FLOW Concept Studio",
+      "logo": "/_include/img/flow.png"
+    },
+    {
+      "nombre": "FPAI",
+      "logo": "/_include/img/fpai.png"
+    },
+    {
+      "nombre": "CHEB Arquitectos",
+      "logo": "/_include/img/cheb.png"
+    },
+    {
+      "nombre": "Tamarugo",
+      "logo": "/_include/img/tamarugo.png"
+    },
+    {
+      "nombre": "Arquicon",
+      "logo": "/_include/img/arquicon.png"
+    },
+    {
+      "nombre": "PLA",
+      "logo": "/_include/img/pla.png"
+    }
   ]
 }
