@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import { t, pre, type Lang } from '../i18n';
+import sitio from '../data/sitio.json';
+interface Props { lang: Lang; title?: string; description?: string; alt: string; image?: string }
+const { lang, title, description, alt, image = '/og.png' } = Astro.props;
+const base = (process.env.CONTEXT !== 'production' && process.env.DEPLOY_PRIME_URL) || Astro.site;
+const s = t(lang);
+const p = pre(lang);
+const fullTitle = title ? `${title} · B+V Arquitectos` : 'B+V Arquitectos';
+const desc = description ?? (lang === 'es'
+  ? 'B+V Arquitectos: oficina de arquitectura en Santiago de Chile. Proyectos, concursos, licitaciones y asesorías en eficiencia energética.'
+  : 'B+V Arquitectos: architecture studio in Santiago, Chile. Projects, competitions, public tenders and energy-efficiency consulting.');
+const nav = [['proyectos', s.proyectos], ['herramientas', s.herramientas], ['prensa', s.prensa], ['estudio', s.estudio], ['contacto', s.contacto]];
+const altLang = lang === 'es' ? 'en' : 'es';
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={desc}>
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+<link rel="alternate" hreflang={altLang} href={new URL(alt, Astro.site)}>
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={desc}>
+<meta property="og:image" content={new URL(image, base)}>
+{image === '/og.png' && <><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"></>}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/144.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script is:inline>if(/(invite|recovery|confirmation|email_change)_token=/.test(location.hash))location.replace("/admin/"+location.hash)</script>
+</head>
+<body>
+<a class="skip" href="#main">{lang === 'es' ? 'Ir al contenido' : 'Skip to content'}</a>
+<header class="top wrap">
+  <a class="brand" href={`${p}/`} aria-label={lang === 'es' ? 'B+V Arquitectos, inicio' : 'B+V Arquitectos, home'}>
+    <picture><source srcset="/logo-bv.png" media="(prefers-reduced-motion: reduce)"><img src="/logo-bv.gif" alt="B+V" width="112" height="56"></picture>
+    <span>{s.arquitectos}</span>
+  </a>
+  <nav class="nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
+    {nav.map(([id, label]) => <a href={`${p}/#${id}`} class={id === 'proyectos' && Astro.url.pathname.includes('/proyectos/') ? 'on' : undefined}>{label}</a>)}
+    <span class="lang">{lang === 'es' ? <><b>ES</b> / <a href={alt} hreflang="en" lang="en">EN</a></> : <><a href={alt} hreflang="es" lang="es">ES</a> / <b>EN</b></>}</span>
+  </nav>
+</header>
+<main id="main"><slot /></main>
+<footer class="wrap mono" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:28px;font-size:12px;color:var(--mute)">
+  <span>© {new Date().getFullYear()} B+V Arquitectos. {s.derechos}</span>
+  <span>{sitio.redes.map((r, i) => <>{i > 0 && ' · '}<a href={r.url} rel="noopener" style="color:var(--mute)">{r.nombre}</a></>)}</span>
+</footer>
+</body>
+</html>

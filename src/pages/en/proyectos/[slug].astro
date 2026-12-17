@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Proyecto from '../../../components/Proyecto.astro';
+export async function getStaticPaths() {
+  return (await getCollection('proyectos')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const lang = 'en';
+const title = (lang === 'en' && entry.data.title_en) || entry.data.title;
+const desc = lang === 'en' ? entry.data.bajada_en || entry.data.bajada : entry.data.bajada;
+---
+<Base lang={lang} title={title} description={desc} alt={`/proyectos/${entry.id}/`} image={entry.data.portada.src}>
+  <Proyecto lang={lang} entry={entry} />
+</Base>

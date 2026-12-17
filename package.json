@@ -1,0 +1,16 @@
+{
+  "name": "bmasv-sitio",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "invertir": "node scripts/invertir.mjs",
+    "dev": "node scripts/invertir.mjs && astro dev",
+    "build": "node scripts/invertir.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6",
+    "yaml": "^2.9.1"
+  }
+}
