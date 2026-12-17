@@ -3,7 +3,8 @@ import '../styles/global.css';
 import { t, pre, type Lang } from '../i18n';
 import sitio from '../data/sitio.json';
 interface Props { lang: Lang; title?: string; description?: string; alt: string; image?: string }
-const { lang, title, description, alt, image } = Astro.props;
+const { lang, title, description, alt, image = '/og.png' } = Astro.props;
+const base = (process.env.CONTEXT !== 'production' && process.env.DEPLOY_PRIME_URL) || Astro.site;
 const s = t(lang);
 const p = pre(lang);
 const fullTitle = title ? `${title} · B+V Arquitectos` : 'B+V Arquitectos';
@@ -24,7 +25,9 @@ const altLang = lang === 'es' ? 'en' : 'es';
 <link rel="alternate" hreflang={altLang} href={new URL(alt, Astro.site)}>
 <meta property="og:title" content={fullTitle}>
 <meta property="og:description" content={desc}>
-{image && <meta property="og:image" content={new URL(image, Astro.site)}>}
+<meta property="og:image" content={new URL(image, base)}>
+{image === '/og.png' && <><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"></>}
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/144.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
