@@ -29,7 +29,7 @@ a:hover{text-decoration:underline;text-decoration-color:var(--blue);text-decorat
 .btn[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
 .btn.solid{background:var(--ink);color:#fff}.btn.inv{border-color:#fff;color:#fff}.btn.inv.solid{background:#fff;color:var(--ink)}
 .btn:hover{text-decoration:none}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.dot{display:inline-block;width:5px;height:5px;border-radius:50%;flex:none}
 .tab{font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em;font-size:12px;padding:10px 16px;min-height:44px;cursor:pointer;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--mute)}
 .tab[aria-pressed=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--blue)}
 
@@ -79,3 +79,4 @@ p:not(.mono){font-family:var(--serif);font-size-adjust:.5}
 p:not(.mono){font-size:15px;line-height:1.7}
 .ptitle{font-weight:300;text-transform:uppercase;letter-spacing:.14em;font-size:30px;line-height:1.25}
 .fil{font-size:11px;letter-spacing:.06em}
+.card .box .dot{position:absolute;left:10px;bottom:10px;z-index:1;width:7px;height:7px;box-shadow:0 0 0 2px #fff}

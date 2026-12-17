@@ -48,6 +48,7 @@ let prev = 0;
       <a class="card" href={`${p}/proyectos/${x.id}/`} data-tipo={x.data.tipo} data-programa={x.data.programa.join(' ')}>
         <div class="box">
           <Image src={x.data.portada} alt="" widths={[300, 570]} sizes="(max-width: 600px) 50vw, 240px" loading={i < 12 ? 'eager' : 'lazy'} />
+          {x.data.programa[0] && <span class="dot" aria-hidden="true" style={`background:${PROGRAMAS[x.data.programa[0]].color}`}></span>}
                   </div>
         <div class="meta"><span class="ttl">{titulo(x.data)}</span><span class="y">{x.data.year}</span></div>
         <span class="ty">{TIPOS[x.data.tipo][lang].toUpperCase()}</span>
