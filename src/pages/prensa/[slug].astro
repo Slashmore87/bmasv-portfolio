@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Galeria from '../../components/Galeria.astro';
+import { t, pre } from '../../i18n';
+export async function getStaticPaths() {
+  return (await getCollection('prensa')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const lang = 'es';
+const s = t(lang); const p = pre(lang);
+const d = entry.data;
+---
+<Base lang={lang} title={d.title} alt={`/en/prensa/${entry.id}/`}>
+  <article class="wrap" style="padding-top:28px;padding-bottom:96px">
+    <a class="back" href={`${p}/#prensa`}>← {s.prensa}</a>
+    <h1 style="margin:16px 0 4px;font-size:clamp(28px,3vw,44px);font-weight:600;letter-spacing:-.02em">{d.title}</h1>
+    <p class="mono" style="margin:0 0 32px;font-size:13px;color:var(--mute)">{d.fecha}</p>
+    <Galeria items={d.imagenes.map((src, k) => ({ src, alt: `${d.title}, ${s.imagen} ${k + 1}` }))} />
+  </article>
+</Base>

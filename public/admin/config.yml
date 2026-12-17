@@ -1,0 +1,137 @@
+# Panel de administración B+V (Decap CMS)
+# Cada proyecto es una carpeta en src/content/proyectos/<año>-<nombre>/ con su index.md y sus imágenes.
+backend:
+  name: git-gateway
+  branch: main
+
+locale: es
+site_url: https://www.bmasv.cl
+display_url: https://www.bmasv.cl
+logo_url: /logo-bv.png
+
+# Imágenes generales (logos, PDFs)
+media_folder: public/_include/img
+public_folder: /_include/img
+
+collections:
+  - name: proyectos
+    label: Proyectos
+    label_singular: Proyecto
+    folder: src/content/proyectos
+    path: "{{slug}}/index"
+    slug: "{{year}}-{{slug}}"
+    # Las imágenes quedan junto al proyecto, en su misma carpeta
+    media_folder: ""
+    public_folder: ""
+    create: true
+    summary: "{{year}} · {{title}}"
+    sortable_fields: [year, title, orden]
+    view_filters:
+      - {label: Arquitectura, field: tipo, pattern: arq}
+      - {label: Concursos, field: tipo, pattern: con}
+      - {label: Asesorías, field: tipo, pattern: ase}
+      - {label: Licitaciones, field: tipo, pattern: lic}
+    fields:
+      - {label: Título, name: title, widget: string}
+      - {label: Título en inglés, name: title_en, widget: string, required: false, hint: "Solo si cambia en inglés"}
+      - {label: Año, name: year, widget: number, value_type: int}
+      - label: Tipo
+        name: tipo
+        widget: select
+        options:
+          - {label: Arquitectura, value: arq}
+          - {label: Concurso, value: con}
+          - {label: Asesoría, value: ase}
+          - {label: Licitación, value: lic}
+      - {label: Orden dentro del año, name: orden, widget: number, value_type: int, default: 1, hint: "Menor = aparece antes"}
+      - {label: Portada (miniatura de la grilla), name: portada, widget: image, hint: "Ideal 570×400 px"}
+      - {label: Bajada, name: bajada, widget: text, required: false}
+      - {label: Bajada en inglés, name: bajada_en, widget: text, required: false}
+      - {label: Ubicación, name: ubicacion, widget: string, required: false}
+      - {label: Superficie, name: superficie, widget: string, required: false}
+      - {label: Mandante, name: mandante, widget: string, required: false}
+      - {label: Estado, name: estado, widget: string, required: false}
+      - {label: Colaboradores, name: colaboradores, widget: string, required: false}
+      - label: Imágenes
+        name: imagenes
+        widget: list
+        summary: "{{fields.imagen}}"
+        hint: "En el orden en que se muestran (arrastra para reordenar). La primera va arriba."
+        fields:
+          - {label: Imagen, name: imagen, widget: image}
+          - {label: "Invertir (planos sobre fondo oscuro)", name: invertir, widget: boolean, default: false, required: false}
+      - {label: Ocultar del sitio, name: oculto, widget: boolean, default: false, required: false}
+
+  - name: prensa
+    label: Prensa
+    label_singular: Publicación
+    folder: src/content/prensa
+    path: "{{slug}}/index"
+    slug: "{{year}}-{{slug}}"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    summary: "{{year}} · {{title}}"
+    fields:
+      - {label: Medio o título, name: title, widget: string}
+      - {label: Fecha (texto libre), name: fecha, widget: string, hint: "Ej. 14 de enero, o solo el año"}
+      - {label: Año, name: year, widget: number, value_type: int}
+      - label: Tipo
+        name: tipo
+        widget: select
+        default: lib
+        options:
+          - {label: Periódico, value: per}
+          - {label: Revista o libro, value: lib}
+          - {label: Otro, value: otr}
+      - {label: Orden, name: orden, widget: number, value_type: int, default: 1}
+      - {label: Portada, name: portada, widget: image}
+      - {label: Páginas, name: imagenes, widget: list, field: {label: Imagen, name: imagen, widget: image}}
+
+  - name: sitio
+    label: Datos del sitio
+    files:
+      - name: sitio
+        label: Contacto, equipo y dossiers
+        file: src/data/sitio.json
+        fields:
+          - label: Contacto
+            name: contacto
+            widget: object
+            fields:
+              - {label: Correo, name: email, widget: string}
+              - {label: Teléfono, name: telefono, widget: string}
+              - {label: Dirección, name: direccion, widget: string}
+              - {label: Comuna, name: comuna, widget: string}
+              - {label: Enlace WhatsApp, name: whatsapp, widget: string}
+          - label: Redes
+            name: redes
+            widget: list
+            fields:
+              - {label: Nombre, name: nombre, widget: string}
+              - {label: Enlace, name: url, widget: string}
+          - label: Equipo
+            name: equipo
+            widget: list
+            allow_add: false
+            fields:
+              - {label: Nombre, name: nombre, widget: string}
+              - {label: Foto, name: foto, widget: hidden}
+              - {label: Cargo, name: cargo, widget: string}
+              - {label: Cargo en inglés, name: cargo_en, widget: string}
+              - {label: Biografía, name: bio, widget: text}
+              - {label: Biografía en inglés, name: bio_en, widget: text}
+              - {label: LinkedIn, name: linkedin, widget: string}
+          - label: Dossiers
+            name: dossiers
+            widget: list
+            fields:
+              - {label: Nombre, name: nombre, widget: string}
+              - {label: Nombre en inglés, name: nombre_en, widget: string}
+              - {label: Archivo PDF, name: url, widget: file}
+          - label: Alianzas
+            name: alianzas
+            widget: list
+            fields:
+              - {label: Nombre, name: nombre, widget: string}
+              - {label: Logo, name: logo, widget: image}

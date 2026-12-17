@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, pre } from '../../i18n';
+const lang = 'en'; const s = t(lang); const p = pre(lang);
+---
+<Base lang={lang} title={s.contacto} alt={lang === 'es' ? '/en/gracias/' : '/gracias/'}>
+  <section class="wrap" style="padding-top:96px;padding-bottom:160px">
+    <h1 class="sec">{s.contacto}</h1>
+    <p style="font-size:19px;margin:24px 0 32px">{s.gracias}</p>
+    <a class="back" href={`${p}/`}>← B+V</a>
+  </section>
+</Base>

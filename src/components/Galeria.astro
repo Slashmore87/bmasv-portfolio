@@ -1,0 +1,43 @@
+---
+// Filas justificadas: las imágenes de una fila comparten altura y llenan el ancho.
+// La primera imagen va sola si es horizontal; las verticales se juntan hasta llenar la fila.
+import { Image } from 'astro:assets';
+interface Item { src: ImageMetadata; alt: string }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+const filas: Array<Array<Item & { r: number }>> = [];
+let cur: Array<Item & { r: number }> = [], suma = 0;
+for (const it of items) {
+  const r = it.src.width / it.src.height;
+  cur.push({ ...it, r }); suma += r;
+  if ((filas.length === 0 && cur.length === 1 && r >= 1.3) || suma >= 2.2) { filas.push(cur); cur = []; suma = 0; }
+}
+if (cur.length) filas.push(cur);
+---
+<div style="display:flex;flex-direction:column;gap:24px">
+  {filas.map((fila) => {
+    const total = fila.reduce((a, b) => a + b.r, 0);
+    return (
+      <div class="fila" style="display:flex;justify-content:center;gap:24px">
+        {fila.map((im) => {
+          const sola = fila.length === 1;
+          const figStyle = sola ? `margin:0;min-width:0;flex:0 1 auto;width:min(100%, ${Math.round(1000 * im.r)}px)` : `margin:0;min-width:0;flex:${im.r.toFixed(3)} 1 0px`;
+          const vw = sola ? 100 : Math.round((100 * im.r) / total);
+          const gif = im.src.format === 'gif';
+          return (
+            <figure class="fig" style={figStyle}>
+              <div style={`aspect-ratio:${im.r.toFixed(4)};overflow:hidden;background:#fff`}>
+                {gif
+                  ? <img src={im.src.src} alt={im.alt} width={im.src.width} height={im.src.height} loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;filter:grayscale(1)" />
+                  : <Image src={im.src} alt={im.alt} widths={[700, 1200, 1800, 2400]} sizes={`(max-width: 900px) 100vw, ${vw}vw`} loading="lazy" style="width:100%;height:100%;object-fit:contain;filter:grayscale(1)" />}
+              </div>
+            </figure>
+          );
+        })}
+      </div>
+    );
+  })}
+</div>
+<style>
+  @media (max-width: 700px) { .fila { flex-direction: column; } .fila :global(figure) { width: 100% !important; flex: none !important; } }
+</style>

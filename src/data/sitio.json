@@ -1,0 +1,47 @@
+{
+  "contacto": {
+    "email": "contacto@bmasv.cl",
+    "telefono": "+56 9 4233 4333",
+    "direccion": "Suecia 42 of. 1203",
+    "comuna": "Providencia, Santiago, Chile",
+    "whatsapp": "https://api.whatsapp.com/send?phone=56942334333"
+  },
+  "redes": [
+    { "nombre": "Instagram", "url": "https://www.instagram.com/bmasv.cl/" },
+    { "nombre": "LinkedIn", "url": "https://www.linkedin.com/company/b-v-arquitectos" },
+    { "nombre": "Facebook", "url": "https://web.facebook.com/bmasv" },
+    { "nombre": "WhatsApp", "url": "https://api.whatsapp.com/send?phone=56942334333" }
+  ],
+  "equipo": [
+    {
+      "nombre": "Eloy Bahamondes E.",
+      "foto": "eloy",
+      "cargo": "Arquitecto socio",
+      "cargo_en": "Partner architect",
+      "bio": "Arquitecto titulado con distinción máxima y premio a la excelencia académica de la Pontificia Universidad Católica de Chile, y M.Sc. en Arquitectura de la Universidad Técnica de Berlín. Enfoque profesional y docente en representación digital y arquitectura sustentable; experto en modelación y optimización lumínica de edificios.",
+      "bio_en": "Architect, graduated with highest distinction and an award for academic excellence from the Pontificia Universidad Católica de Chile, and M.Sc. in Architecture from the Technical University of Berlin. His practice and teaching focus on digital representation and sustainable architecture; expert in daylight modelling and optimisation.",
+      "linkedin": "https://www.linkedin.com/in/eloybahamondes/"
+    },
+    {
+      "nombre": "Lucas Vásquez G.",
+      "foto": "lucas",
+      "cargo": "Arquitecto socio",
+      "cargo_en": "Partner architect",
+      "bio": "Arquitecto de la Pontificia Universidad Católica de Chile y M.Sc. en Arquitectura de la Universidad Técnica de Berlín. Enfoque profesional y docente en arquitectura y construcción bioclimática; amplio manejo de modelación energética dinámica de edificios y experto en construcción sustentable.",
+      "bio_en": "Architect from the Pontificia Universidad Católica de Chile and M.Sc. in Architecture from the Technical University of Berlin. His practice and teaching focus on bioclimatic architecture and construction; extensive experience in dynamic building energy simulation and expert in sustainable construction.",
+      "linkedin": "https://www.linkedin.com/in/lucas-vásquez-gimeno-b3060425b/"
+    }
+  ],
+  "dossiers": [
+    { "nombre": "Dossier Arquitectura", "nombre_en": "Architecture portfolio", "url": "/_include/img/work/pdf/dossier arq_raster.pdf" },
+    { "nombre": "Dossier Asesorías", "nombre_en": "Consulting portfolio", "url": "/_include/img/work/pdf/dossier ee_raster.pdf" },
+    { "nombre": "Dossier Visualizaciones", "nombre_en": "Visualisation portfolio", "url": "/_include/img/work/pdf/dossier renders_raster.pdf" }
+  ],
+  "alianzas": [
+    { "nombre": "FPAI", "logo": "/_include/img/fpai.png" },
+    { "nombre": "CHEB Arquitectos", "logo": "/_include/img/cheb.png" },
+    { "nombre": "Tamarugo", "logo": "/_include/img/tamarugo.png" },
+    { "nombre": "Arquicon", "logo": "/_include/img/arquicon.png" },
+    { "nombre": "PLA", "logo": "/_include/img/pla.png" }
+  ]
+}

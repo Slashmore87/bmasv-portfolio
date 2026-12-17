@@ -1,0 +1,192 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { TIPOS, t, pre, type Lang, type Tipo } from '../i18n';
+import sitio from '../data/sitio.json';
+import eloy from '../assets/equipo/eloy.jpg';
+import lucas from '../assets/equipo/lucas.jpg';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const p = pre(lang);
+const en = lang === 'en';
+const fotos: Record<string, ImageMetadata> = { eloy, lucas };
+
+const proyectos = (await getCollection('proyectos', (e) => !e.data.oculto))
+  .sort((a, b) => b.data.year - a.data.year || a.data.orden - b.data.orden);
+const prensa = (await getCollection('prensa')).sort((a, b) => a.data.orden - b.data.orden);
+const anios = proyectos.map((x) => x.data.year);
+const rango = `${Math.min(...anios)}–${Math.max(...anios)}`;
+const filtros: Array<['*' | Tipo, string, number]> = [
+  ['*', s.todos, proyectos.length],
+  ...(Object.keys(TIPOS) as Tipo[]).map((k) => [k, en ? TIPOS[k].enPl : TIPOS[k].esPl, proyectos.filter((x) => x.data.tipo === k).length] as ['*' | Tipo, string, number]),
+];
+const titulo = (d: { title: string; title_en?: string }) => (en && d.title_en) || d.title;
+let prev = 0;
+---
+<section id="proyectos" class="wrap" style="padding-top:56px;padding-bottom:120px">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:16px;border-top:2px solid var(--ink);padding-top:20px">
+    <h1 class="sec">{s.proyectos}</h1>
+    <span class="mono" style="font-size:13px;color:var(--mute)"><span id="cuenta">{proyectos.length}</span> {s.de} {proyectos.length} · {rango}</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:28px 0 32px">
+    <div role="group" aria-label={s.filtrar} style="display:flex;flex-wrap:wrap;gap:8px">
+      {filtros.map(([k, label, n]) => (
+        <button type="button" class="btn" data-filtro={k} aria-pressed={k === '*' ? 'true' : 'false'}>
+          {k !== '*' && <span class="dot" aria-hidden="true" style={`background:${TIPOS[k].color}`}></span>}
+          {label} <span style="opacity:.7">{n}</span>
+        </button>
+      ))}
+    </div>
+    <div role="group" aria-label={s.vista} style="display:flex;gap:8px">
+      <button type="button" class="tab" data-vista="grilla" aria-pressed="true">{s.grilla}</button>
+      <button type="button" class="tab" data-vista="lista" aria-pressed="false">{s.lista}</button>
+    </div>
+  </div>
+
+  <div id="grilla" class="grid">
+    {proyectos.map((x, i) => (
+      <a class="card" href={`${p}/proyectos/${x.id}/`} data-tipo={x.data.tipo}>
+        <div class="box">
+          <Image src={x.data.portada} alt="" widths={[300, 570]} sizes="(max-width: 600px) 50vw, 240px" loading={i < 12 ? 'eager' : 'lazy'} />
+          <span class="tint" aria-hidden="true" style={`background:${TIPOS[x.data.tipo].color}`}></span>
+        </div>
+        <div class="meta"><span class="ttl">{titulo(x.data)}</span><span class="y">{x.data.year}</span></div>
+        <span class="ty">{TIPOS[x.data.tipo][lang].toUpperCase()}</span>
+      </a>
+    ))}
+  </div>
+
+  <div id="lista" hidden style="overflow-x:auto">
+    <div class="list">
+      <div class="lrow lhead"><span>{s.anio.toUpperCase()}</span><span>{s.proyecto.toUpperCase()}</span><span>{s.tipo.toUpperCase()}</span><span></span></div>
+      {proyectos.map((x) => {
+        const yl = x.data.year === prev ? '' : String(x.data.year);
+        prev = x.data.year;
+        return (
+          <a class="lrow" href={`${p}/proyectos/${x.id}/`} data-tipo={x.data.tipo}>
+            <span class="mono" style="font-size:13px;color:var(--mute)">{yl}</span>
+            <span style="font-size:16px;font-weight:500;display:flex;align-items:center;gap:10px"><span class="dot" aria-hidden="true" style={`background:${TIPOS[x.data.tipo].color}`}></span>{titulo(x.data)}</span>
+            <span style="font-size:14px;color:var(--mute)">{TIPOS[x.data.tipo][lang]}</span>
+            <span aria-hidden="true" style="color:var(--mute)">→</span>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<section id="herramientas" class="wrap" style="background:var(--ink);color:#fff;padding-top:96px;padding-bottom:96px">
+  <div style="display:flex;flex-wrap:wrap;gap:48px 80px">
+    <div style="flex:0 0 260px;display:flex;flex-direction:column;gap:12px">
+      <h2 class="sec">{s.herramientas}</h2>
+      <span class="mono" style="font-size:15px;font-weight:300;color:#BDBDBD">CEVkit</span>
+      <p style="margin:0;font-size:15px;color:#BDBDBD;line-height:1.5">{s.cevSub}</p>
+    </div>
+    <div style="flex:1 1 560px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+      <article style="border:1px solid #3A3A3A;padding:28px;display:flex;flex-direction:column;gap:14px">
+        <h3 style="margin:0;font-size:22px;font-weight:600">Iterador CEV</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:#D6D6D6">{s.iterador}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;align-items:center">
+          <a class="btn inv solid" href="/iterador/" target="_blank" rel="noopener">{s.usarNav}</a>
+          <a class="btn inv" href="https://github.com/bmasv-arquitectos/iterador-cev/releases" target="_blank" rel="noopener">{s.descWin}</a>
+          <a href="https://github.com/bmasv-arquitectos/iterador-cev" target="_blank" rel="noopener" style="color:#fff;font-size:14px;text-decoration:underline">{s.codigo}</a>
+        </div>
+      </article>
+      <article style="border:1px solid #3A3A3A;padding:28px;display:flex;flex-direction:column;gap:14px">
+        <h3 style="margin:0;font-size:22px;font-weight:600">CEVkit para Rhino y Grasshopper</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:#D6D6D6">{s.cevkit}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;align-items:center">
+          <a class="btn inv solid" href="/_include/descargas/CEVkit09.zip">{s.descZip}</a>
+          <a class="btn inv" href="/_include/descargas/CEVkit.pdf">{s.guia}</a>
+          <a href="/_include/descargas/CEVkit.3dm" style="color:#fff;font-size:14px;text-decoration:underline">{s.modelo}</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="prensa" class="wrap" style="padding-top:96px;padding-bottom:96px">
+  <div style="display:flex;flex-wrap:wrap;gap:40px 80px">
+    <h2 class="sec" style="flex:0 0 260px">{s.prensa}</h2>
+    <ul style="flex:1 1 600px;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 32px">
+      {prensa.map((x) => (
+        <li><a href={`${p}/prensa/${x.id}/`} style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px">
+          <span>{x.data.title}{x.data.fecha !== String(x.data.year) && <span style="color:var(--mute)">, {x.data.fecha.replace(/\s*\d{4}$/, '')}</span>}</span>
+          <span class="mono" style="font-size:12px;color:var(--mute)">{x.data.year}</span>
+        </a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section id="estudio" class="wrap" style="padding-top:96px;padding-bottom:96px;border-top:1px solid var(--line)">
+  <div style="display:flex;flex-wrap:wrap;gap:40px 80px">
+    <h2 class="sec" style="flex:0 0 260px">{s.estudio}</h2>
+    <div style="flex:1 1 600px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px">
+        {sitio.equipo.map((m) => (
+          <article style="display:flex;flex-direction:column;gap:10px">
+            <Image src={fotos[m.foto]} alt={m.nombre} widths={[300, 600]} sizes="300px" style="width:100%;max-width:300px;height:auto" />
+            <h3 style="margin:8px 0 0;font-size:20px;font-weight:600">{m.nombre}</h3>
+            <span class="mono" style="font-size:12px;color:var(--mute);text-transform:uppercase">{en ? m.cargo_en : m.cargo}</span>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:#3A3A3A;max-width:56ch">{en ? m.bio_en : m.bio}</p>
+            <a href={m.linkedin} rel="noopener" style="font-size:14px;text-decoration:underline">LinkedIn</a>
+          </article>
+        ))}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:48px">
+        {sitio.dossiers.map((d) => <a class="btn" href={encodeURI(d.url)}>{en ? d.nombre_en : d.nombre} · PDF</a>)}
+      </div>
+      <div style="margin-top:56px">
+        <span class="mono" style="font-size:12px;color:var(--mute);text-transform:uppercase">{s.alianzas}</span>
+        <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-top:16px">
+          {sitio.alianzas.map((a) => <img src={a.logo} alt={a.nombre} loading="lazy" style="height:44px;width:auto;filter:grayscale(1)">)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="wrap" style="background:var(--soft);padding-top:96px;padding-bottom:96px">
+  <div style="display:flex;flex-wrap:wrap;gap:40px 80px">
+    <div style="flex:0 0 260px;display:flex;flex-direction:column;gap:10px;font-size:15px">
+      <h2 class="sec" style="margin-bottom:12px">{s.contacto}</h2>
+      <a href={`mailto:${sitio.contacto.email}`}>{sitio.contacto.email}</a>
+      <a href={sitio.contacto.whatsapp} rel="noopener">{sitio.contacto.telefono}</a>
+      <span style="color:var(--mute)">{sitio.contacto.direccion}<br>{sitio.contacto.comuna}</span>
+    </div>
+    <form name="contacto" method="POST" action={`${p}/gracias/`} data-netlify="true" netlify-honeypot="empresa" style="flex:1 1 520px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+      <input type="hidden" name="form-name" value="contacto">
+      <p hidden><label>No llenar <input name="empresa"></label></p>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#3A3A3A">{s.nombre}<input name="nombre" required autocomplete="name" style="font:inherit;font-size:16px;padding:12px;border:1px solid #BDBDBD;background:#fff"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#3A3A3A">{s.correo}<input name="correo" type="email" required autocomplete="email" style="font:inherit;font-size:16px;padding:12px;border:1px solid #BDBDBD;background:#fff"></label>
+      <label style="grid-column:1/-1;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#3A3A3A">{s.mensaje}<textarea name="mensaje" rows="5" required style="font:inherit;font-size:16px;padding:12px;border:1px solid #BDBDBD;background:#fff"></textarea></label>
+      <div><button type="submit" class="btn solid">{s.enviar}</button></div>
+    </form>
+  </div>
+</section>
+
+<script>
+  const filtros = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const vistas = document.querySelectorAll<HTMLButtonElement>('[data-vista]');
+  const items = document.querySelectorAll<HTMLElement>('[data-tipo]');
+  const cuenta = document.getElementById('cuenta');
+  const aplicar = (f: string) => {
+    filtros.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === f)));
+    let n = 0;
+    items.forEach((el) => { const on = f === '*' || el.dataset.tipo === f; el.hidden = !on; if (on && el.classList.contains('card')) n++; });
+    if (cuenta) cuenta.textContent = String(n);
+    sessionStorage.setItem('bv-filtro', f);
+  };
+  const vista = (v: string) => {
+    vistas.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vista === v)));
+    document.getElementById('grilla')!.hidden = v !== 'grilla';
+    document.getElementById('lista')!.hidden = v !== 'lista';
+    sessionStorage.setItem('bv-vista', v);
+  };
+  filtros.forEach((b) => b.addEventListener('click', () => aplicar(b.dataset.filtro!)));
+  vistas.forEach((b) => b.addEventListener('click', () => vista(b.dataset.vista!)));
+  aplicar(sessionStorage.getItem('bv-filtro') || '*');
+  vista(sessionStorage.getItem('bv-vista') || 'grilla');
+</script>
