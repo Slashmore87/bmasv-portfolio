@@ -1,4 +1,4 @@
-:root{--ink:#141414;--mute:#5E5E5E;--line:#E5E5E5;--soft:#F2F2F2;--blue:#54A6D6;--pad:clamp(20px,4vw,64px);--sans:'Inter Tight',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+:root{--ink:#141414;--mute:#5E5E5E;--line:#E5E5E5;--soft:#F2F2F2;--blue:#54A6D6;--pad:clamp(20px,4vw,64px);--sans:'IBM Plex Sans',system-ui,sans-serif;--serif:'Newsreader',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -63,3 +63,5 @@ a:hover{text-decoration:underline;text-decoration-color:var(--blue);text-decorat
 .ali{display:inline-flex;opacity:.75;transition:opacity .2s}
 .ali:hover,.ali:focus-visible{opacity:1}
 .ali:hover img{filter:none!important}
+/* Textos largos en serif (Newsreader); títulos y UI en IBM Plex Sans */
+p:not(.mono){font-family:var(--serif);font-size-adjust:.5}
