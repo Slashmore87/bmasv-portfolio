@@ -43,6 +43,20 @@ collections:
           - {label: Concurso, value: con}
           - {label: Asesoría, value: ase}
           - {label: Licitación, value: lic}
+      - label: Programa
+        name: programa
+        widget: select
+        multiple: true
+        required: false
+        hint: "Segundo filtro del portafolio. Puede ser más de uno."
+        options:
+          - {label: Vivienda unifamiliar, value: vu}
+          - {label: Vivienda colectiva, value: vc}
+          - {label: Educación, value: edu}
+          - {label: Cultura, value: cul}
+          - {label: Equipamiento público, value: eqp}
+          - {label: Oficinas y comercio, value: com}
+          - {label: Espacio público y ciudad, value: esp}
       - {label: Orden dentro del año, name: orden, widget: number, value_type: int, default: 1, hint: "Menor = aparece antes"}
       - {label: Portada (miniatura de la grilla), name: portada, widget: image, hint: "Ideal 570×400 px"}
       - {label: Bajada, name: bajada, widget: text, required: false}

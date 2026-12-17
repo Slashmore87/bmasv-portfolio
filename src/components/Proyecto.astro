@@ -1,6 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { TIPOS, t, pre, type Lang } from '../i18n';
+import { TIPOS, PROGRAMAS, t, pre, type Lang } from '../i18n';
 import Galeria from './Galeria.astro';
 interface Props { lang: Lang; entry: CollectionEntry<'proyectos'> }
 const { lang, entry } = Astro.props;
@@ -31,6 +31,7 @@ const items = d.imagenes.map((im, k) => {
 const ficha = [
   [s.anio, String(d.year)],
   [s.tipo, TIPOS[d.tipo][lang]],
+  [s.programa, d.programa.map((k) => PROGRAMAS[k][lang]).join(', ')],
   [s.ubicacion, d.ubicacion], [s.superficie, d.superficie], [s.mandante, d.mandante], [s.estado, d.estado], [s.colaboradores, d.colaboradores],
 ].filter(([, v]) => v);
 const bajada = en ? d.bajada_en || d.bajada : d.bajada;

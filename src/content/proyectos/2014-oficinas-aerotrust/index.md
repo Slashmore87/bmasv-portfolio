@@ -4,6 +4,7 @@ title_en: "Aerotrust Offices"
 year: 2014
 tipo: arq
 orden: 62
+programa: [com]
 portada: ./portada.jpg
 bajada: "Encargo de Aerotrust, empresa de vuelos privados, para sus nuevas oficinas en el aeródromo de Tobalaba. Se usan contenedores para poder trasladar las oficinas y reducir costos."
 bajada_en: "Commission from private aviation company Aerotrust for its new offices at Tobalaba aerodrome. Shipping containers allow the offices to be relocated and keep costs down."

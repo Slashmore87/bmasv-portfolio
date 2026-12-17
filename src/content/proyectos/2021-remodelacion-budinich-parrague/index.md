@@ -4,6 +4,7 @@ title_en: "Budinich Parragué Renovation"
 year: 2021
 tipo: arq
 orden: 18
+programa: [vu]
 portada: ./portada.jpg
 bajada: "Diseño para la remodelación de una casa en Ñuñoa, construida por Estudio Baquia."
 bajada_en: "Renovation design for a house in Ñuñoa, built by Estudio Baquia."

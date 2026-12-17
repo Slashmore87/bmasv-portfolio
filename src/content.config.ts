@@ -11,6 +11,7 @@ const proyectos = defineCollection({
       year: z.number(),
       tipo: z.enum(['arq', 'con', 'ase', 'lic']),
       orden: z.number().default(999),
+      programa: z.array(z.enum(['vu', 'vc', 'edu', 'cul', 'eqp', 'com', 'esp'])).default([]),
       portada: image(),
       bajada: z.string().default(''),
       bajada_en: z.string().default(''),

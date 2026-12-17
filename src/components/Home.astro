@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-import { TIPOS, t, pre, type Lang, type Tipo } from '../i18n';
+import { TIPOS, PROGRAMAS, t, pre, type Lang, type Tipo, type Programa } from '../i18n';
 import sitio from '../data/sitio.json';
 import eloy from '../assets/equipo/eloy.jpg';
 import lucas from '../assets/equipo/lucas.jpg';
@@ -21,6 +21,9 @@ const filtros: Array<['*' | Tipo, string, number]> = [
   ['*', s.todos, proyectos.length],
   ...(Object.keys(TIPOS) as Tipo[]).map((k) => [k, en ? TIPOS[k].enPl : TIPOS[k].esPl, proyectos.filter((x) => x.data.tipo === k).length] as ['*' | Tipo, string, number]),
 ];
+const programas = (Object.keys(PROGRAMAS) as Programa[])
+  .map((k) => [k, PROGRAMAS[k][lang], proyectos.filter((x) => x.data.programa.includes(k)).length] as [Programa, string, number])
+  .filter(([, , n]) => n > 0);
 const titulo = (d: { title: string; title_en?: string }) => (en && d.title_en) || d.title;
 let prev = 0;
 ---
@@ -42,15 +45,20 @@ let prev = 0;
       <button type="button" class="tab" data-vista="grilla" aria-pressed="true">{s.grilla}</button>
       <button type="button" class="tab" data-vista="lista" aria-pressed="false">{s.lista}</button>
     </div>
+    <div role="group" aria-label={s.filtrarProg} style="flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px">
+      <span class="mono" style="font-size:11px;color:var(--mute);letter-spacing:.12em;margin-right:4px">{s.programa.toUpperCase()}</span>
+      {programas.map(([k, label, n]) => (
+        <button type="button" class="fil" data-prog={k} aria-pressed="false">{label} <span class="n">{n}</span></button>
+      ))}
+    </div>
   </div>
 
   <div id="grilla" class="grid">
     {proyectos.map((x, i) => (
-      <a class="card" href={`${p}/proyectos/${x.id}/`} data-tipo={x.data.tipo} style={`--c:${TIPOS[x.data.tipo].color}`}>
+      <a class="card" href={`${p}/proyectos/${x.id}/`} data-tipo={x.data.tipo} data-programa={x.data.programa.join(' ')}>
         <div class="box">
           <Image src={x.data.portada} alt="" widths={[300, 570]} sizes="(max-width: 600px) 50vw, 240px" loading={i < 12 ? 'eager' : 'lazy'} />
-          <span class="bar" aria-hidden="true"></span>
-        </div>
+                  </div>
         <div class="meta"><span class="ttl">{titulo(x.data)}</span><span class="y">{x.data.year}</span></div>
         <span class="ty">{TIPOS[x.data.tipo][lang].toUpperCase()}</span>
       </a>
@@ -64,7 +72,7 @@ let prev = 0;
         const yl = x.data.year === prev ? '' : String(x.data.year);
         prev = x.data.year;
         return (
-          <a class="lrow" href={`${p}/proyectos/${x.id}/`} data-tipo={x.data.tipo}>
+          <a class="lrow" href={`${p}/proyectos/${x.id}/`} data-tipo={x.data.tipo} data-programa={x.data.programa.join(' ')}>
             <span class="mono" style="font-size:13px;color:var(--mute)">{yl}</span>
             <span style="font-size:16px;font-weight:500;display:flex;align-items:center;gap:10px"><span class="dot" aria-hidden="true" style={`background:${TIPOS[x.data.tipo].color}`}></span>{titulo(x.data)}</span>
             <span style="font-size:14px;color:var(--mute)">{TIPOS[x.data.tipo][lang]}</span>
@@ -169,15 +177,24 @@ let prev = 0;
 
 <script>
   const filtros = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const progs = document.querySelectorAll<HTMLButtonElement>('[data-prog]');
   const vistas = document.querySelectorAll<HTMLButtonElement>('[data-vista]');
   const items = document.querySelectorAll<HTMLElement>('[data-tipo]');
   const cuenta = document.getElementById('cuenta');
-  const aplicar = (f: string) => {
-    filtros.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === f)));
+  let tipo = sessionStorage.getItem('bv-filtro') || '*';
+  let prog = sessionStorage.getItem('bv-prog') || '';
+  const aplicar = () => {
+    filtros.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === tipo)));
+    progs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.prog === prog)));
     let n = 0;
-    items.forEach((el) => { const on = f === '*' || el.dataset.tipo === f; el.hidden = !on; if (on && el.classList.contains('card')) n++; });
+    items.forEach((el) => {
+      const on = (tipo === '*' || el.dataset.tipo === tipo) && (!prog || (el.dataset.programa || '').split(' ').includes(prog));
+      el.hidden = !on;
+      if (on && el.classList.contains('card')) n++;
+    });
     if (cuenta) cuenta.textContent = String(n);
-    sessionStorage.setItem('bv-filtro', f);
+    sessionStorage.setItem('bv-filtro', tipo);
+    sessionStorage.setItem('bv-prog', prog);
   };
   const vista = (v: string) => {
     vistas.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vista === v)));
@@ -185,8 +202,10 @@ let prev = 0;
     document.getElementById('lista')!.hidden = v !== 'lista';
     sessionStorage.setItem('bv-vista', v);
   };
-  filtros.forEach((b) => b.addEventListener('click', () => aplicar(b.dataset.filtro!)));
+  filtros.forEach((b) => b.addEventListener('click', () => { tipo = b.dataset.filtro!; aplicar(); }));
+  // Un segundo clic en el programa activo lo desactiva
+  progs.forEach((b) => b.addEventListener('click', () => { prog = prog === b.dataset.prog ? '' : b.dataset.prog!; aplicar(); }));
   vistas.forEach((b) => b.addEventListener('click', () => vista(b.dataset.vista!)));
-  aplicar(sessionStorage.getItem('bv-filtro') || '*');
+  aplicar();
   vista(sessionStorage.getItem('bv-vista') || 'grilla');
 </script>

@@ -4,6 +4,7 @@ title_en: "GS Energy Assessment"
 year: 2013
 tipo: ase
 orden: 71
+programa: [com]
 portada: ./portada.jpg
 bajada: "Modelación energética y de confort de las oficinas de Green Solutions, para identificar los puntos críticos y proponer mejoras."
 bajada_en: "Energy and comfort modelling of the Green Solutions offices to identify critical issues and propose improvements."

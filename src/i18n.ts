@@ -8,13 +8,24 @@ export const TIPOS = {
 } as const;
 export type Tipo = keyof typeof TIPOS;
 
+export const PROGRAMAS = {
+  vu: { es: 'Vivienda unifamiliar', en: 'Single-family housing' },
+  vc: { es: 'Vivienda colectiva', en: 'Collective housing' },
+  edu: { es: 'Educación', en: 'Education' },
+  cul: { es: 'Cultura', en: 'Culture' },
+  eqp: { es: 'Equipamiento público', en: 'Public facilities' },
+  com: { es: 'Oficinas y comercio', en: 'Offices and retail' },
+  esp: { es: 'Espacio público y ciudad', en: 'Public space and city' },
+} as const;
+export type Programa = keyof typeof PROGRAMAS;
+
 const S = {
   es: {
     proyectos: 'Proyectos', herramientas: 'Herramientas', prensa: 'Prensa', estudio: 'Estudio', contacto: 'Contacto',
     arquitectos: 'ARQUITECTOS', todos: 'Todos', grilla: 'Grilla', lista: 'Lista', de: 'de',
     anio: 'Año', proyecto: 'Proyecto', tipo: 'Tipo', volver: 'Todos los proyectos',
     ubicacion: 'Ubicación', superficie: 'Superficie', mandante: 'Mandante', estado: 'Estado', colaboradores: 'Con',
-    anterior: 'Anterior', siguiente: 'Siguiente', filtrar: 'Filtrar por tipo', vista: 'Vista',
+    anterior: 'Anterior', siguiente: 'Siguiente', filtrar: 'Filtrar por tipo', programa: 'Programa', filtrarProg: 'Filtrar por programa', vista: 'Vista',
     nombre: 'Nombre', correo: 'Correo', mensaje: 'Mensaje', enviar: 'Enviar', alianzas: 'Alianzas',
     cevSub: 'Herramientas para la Certificación Energética de Viviendas (CEV), Chile.',
     iterador: 'Dibuja la vivienda en planta, alzado y 3D, ajusta la envolvente, las ventanas, las protecciones solares y el entorno, y obtén en segundos una estimación de la calificación energética (letra, ahorro y demanda), con un motor que reproduce la metodología PBTD v2.2. Gratis y de código abierto. Uso referencial: no reemplaza la calificación oficial.',
@@ -28,7 +39,7 @@ const S = {
     arquitectos: 'ARCHITECTS', todos: 'All', grilla: 'Grid', lista: 'List', de: 'of',
     anio: 'Year', proyecto: 'Project', tipo: 'Type', volver: 'All projects',
     ubicacion: 'Location', superficie: 'Area', mandante: 'Client', estado: 'Status', colaboradores: 'With',
-    anterior: 'Previous', siguiente: 'Next', filtrar: 'Filter by type', vista: 'View',
+    anterior: 'Previous', siguiente: 'Next', filtrar: 'Filter by type', programa: 'Programme', filtrarProg: 'Filter by programme', vista: 'View',
     nombre: 'Name', correo: 'Email', mensaje: 'Message', enviar: 'Send', alianzas: 'Partners',
     cevSub: 'Tools for Chile’s residential energy rating (CEV).',
     iterador: 'Draw the house in plan, elevation and 3D, adjust the envelope, windows, shading and surroundings, and get an instant estimate of the energy rating (grade, savings and demand) with an engine that reproduces the PBTD v2.2 method. Free and open source. For reference only: it does not replace the official rating.',
