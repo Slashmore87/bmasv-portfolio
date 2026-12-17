@@ -78,3 +78,4 @@ p:not(.mono){font-family:var(--serif);font-size-adjust:.5}
 .nav a{font-size:11px;letter-spacing:.14em}
 p:not(.mono){font-size:15px;line-height:1.7}
 .ptitle{font-weight:300;text-transform:uppercase;letter-spacing:.14em;font-size:30px;line-height:1.25}
+.fil{font-size:11px;letter-spacing:.06em}

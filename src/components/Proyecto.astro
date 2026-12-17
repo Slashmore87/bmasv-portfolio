@@ -39,7 +39,7 @@ const bajada = en ? d.bajada_en || d.bajada : d.bajada;
 <article class="wrap" style="padding-top:28px;padding-bottom:96px" aria-labelledby="pt">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
     <a class="back" href={`${p}/#proyectos`}>← {s.volver}</a>
-    <span class="mono" style="font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px"><span class="dot" aria-hidden="true" style={`background:${TIPOS[d.tipo].color}`}></span>{TIPOS[d.tipo][lang].toUpperCase()} · {d.year}</span>
+    <span class="mono" style="font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px">{TIPOS[d.tipo][lang].toUpperCase()} · {d.year}</span>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px 64px;margin:24px 0 40px;align-items:start">
     <div>

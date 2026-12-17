@@ -9,13 +9,13 @@ export const TIPOS = {
 export type Tipo = keyof typeof TIPOS;
 
 export const PROGRAMAS = {
-  vu: { es: 'Vivienda unifamiliar', en: 'Single-family housing' },
-  vc: { es: 'Vivienda colectiva', en: 'Collective housing' },
-  edu: { es: 'Educación', en: 'Education' },
-  cul: { es: 'Cultura', en: 'Culture' },
-  eqp: { es: 'Equipamiento público', en: 'Public facilities' },
-  com: { es: 'Oficinas y comercio', en: 'Offices and retail' },
-  esp: { es: 'Espacio público y ciudad', en: 'Public space and city' },
+  vu: { es: 'Vivienda unifamiliar', en: 'Single-family housing', color: '#B0473A' },
+  vc: { es: 'Vivienda colectiva', en: 'Collective housing', color: '#C98A3C' },
+  edu: { es: 'Educación', en: 'Education', color: '#3F86B8' },
+  cul: { es: 'Cultura', en: 'Culture', color: '#7A5C99' },
+  eqp: { es: 'Equipamiento público', en: 'Public facilities', color: '#5F8A68' },
+  com: { es: 'Oficinas y comercio', en: 'Offices and retail', color: '#8C7A5B' },
+  esp: { es: 'Espacio público y ciudad', en: 'Public space and city', color: '#3E9C9A' },
 } as const;
 export type Programa = keyof typeof PROGRAMAS;
 
