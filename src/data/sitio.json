@@ -80,17 +80,12 @@
     {
       "nombre": "Tamarugo",
       "logo": "/_include/img/tamarugo.png",
-      "url": "http://www.tamarugoconstrucciones.com"
+      "url": "https://tamarugoconstrucciones.cl/"
     },
     {
       "nombre": "Arquicon",
       "logo": "/_include/img/arquicon.png",
       "url": "http://www.arquicon.cl"
-    },
-    {
-      "nombre": "PLA",
-      "logo": "/_include/img/pla.png",
-      "url": "http://www.plaarquitectos.cl"
     }
   ]
 }
