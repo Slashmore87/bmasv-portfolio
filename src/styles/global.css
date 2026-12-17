@@ -60,3 +60,6 @@ a:hover{text-decoration:underline;text-decoration-color:var(--blue);text-decorat
 .back{font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em;font-size:12px;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
 .fig img{transition:filter .5s ease}
 .fig:hover img{filter:none!important}
+.ali{display:inline-flex;opacity:.75;transition:opacity .2s}
+.ali:hover,.ali:focus-visible{opacity:1}
+.ali:hover img{filter:none!important}

@@ -141,7 +141,7 @@ let prev = 0;
       <div style="margin-top:56px">
         <span class="mono" style="font-size:12px;color:var(--mute);text-transform:uppercase">{s.alianzas}</span>
         <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-top:16px">
-          {sitio.alianzas.map((a) => <img src={a.logo} alt={a.nombre} loading="lazy" style="height:44px;width:auto;filter:grayscale(1)">)}
+          {sitio.alianzas.map((a) => { const img = <img src={a.logo} alt={a.nombre} loading="lazy" style="height:44px;width:auto;filter:grayscale(1)">; return a.url ? <a class="ali" href={a.url} target="_blank" rel="noopener" title={a.nombre}>{img}</a> : img; })}
         </div>
       </div>
     </div>

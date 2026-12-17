@@ -64,27 +64,33 @@
   "alianzas": [
     {
       "nombre": "FLOW Concept Studio",
-      "logo": "/_include/img/flow.png"
+      "logo": "/_include/img/flow.png",
+      "url": "https://flowcostudio-web.vercel.app"
     },
     {
       "nombre": "FPAI",
-      "logo": "/_include/img/fpai.png"
+      "logo": "/_include/img/fpai.png",
+      "url": "http://www.fpai.cl"
     },
     {
       "nombre": "CHEB Arquitectos",
-      "logo": "/_include/img/cheb.png"
+      "logo": "/_include/img/cheb.png",
+      "url": "http://www.cheb.cl"
     },
     {
       "nombre": "Tamarugo",
-      "logo": "/_include/img/tamarugo.png"
+      "logo": "/_include/img/tamarugo.png",
+      "url": "http://www.tamarugoconstrucciones.com"
     },
     {
       "nombre": "Arquicon",
-      "logo": "/_include/img/arquicon.png"
+      "logo": "/_include/img/arquicon.png",
+      "url": "http://www.arquicon.cl"
     },
     {
       "nombre": "PLA",
-      "logo": "/_include/img/pla.png"
+      "logo": "/_include/img/pla.png",
+      "url": "http://www.plaarquitectos.cl"
     }
   ]
 }

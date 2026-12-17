@@ -135,3 +135,4 @@ collections:
             fields:
               - {label: Nombre, name: nombre, widget: string}
               - {label: Logo, name: logo, widget: image}
+              - {label: Sitio web, name: url, widget: string, required: false}
