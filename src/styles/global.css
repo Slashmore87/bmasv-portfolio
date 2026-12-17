@@ -1,4 +1,4 @@
-:root{--ink:#141414;--mute:#5E5E5E;--line:#E5E5E5;--soft:#F2F2F2;--blue:#54A6D6;--pad:clamp(20px,4vw,64px);--sans:'IBM Plex Sans',system-ui,sans-serif;--serif:'Newsreader',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+:root{--ink:#141414;--mute:#5E5E5E;--line:#E5E5E5;--soft:#F2F2F2;--blue:#54A6D6;--pad:clamp(20px,4vw,64px);--sans:'Inter',system-ui,sans-serif;--serif:'Newsreader',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -14,7 +14,7 @@ a:hover{text-decoration:underline;text-decoration-color:var(--blue);text-decorat
 .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:20}.skip:focus{left:8px}
 
 /* cabecera */
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;padding-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:10}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;padding-top:16px;padding-bottom:16px;position:sticky;top:0;background:#fff;z-index:10}
 .brand{display:flex;align-items:center;gap:14px}.brand:hover{text-decoration:none}
 .brand img{height:56px;width:112px}
 .brand span{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.18em}
@@ -63,10 +63,19 @@ a:hover{text-decoration:underline;text-decoration-color:var(--blue);text-decorat
 .ali{display:inline-flex;opacity:.75;transition:opacity .2s}
 .ali:hover,.ali:focus-visible{opacity:1}
 .ali:hover img{filter:none!important}
-/* Textos largos en serif (Newsreader); títulos y UI en IBM Plex Sans */
+/* Textos largos en serif (Newsreader); títulos y UI en Inter */
 p:not(.mono){font-family:var(--serif);font-size-adjust:.5}
 /* Filtros sin recuadro */
 .fil{font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em;font-size:12px;font-weight:400;padding:10px 0;min-height:44px;cursor:pointer;border:0;background:transparent;color:var(--mute);display:inline-flex;align-items:center;gap:8px;border-bottom:2px solid transparent}
 .fil .n{opacity:.6}
 .fil:hover{color:var(--ink)}
 .fil[aria-pressed=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+/* Iteración "Mínimo": mayúsculas chicas y espaciadas, mucho aire */
+.grid{gap:56px 28px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card .ttl{font-size:10.5px;font-weight:400;text-transform:uppercase;letter-spacing:.12em}
+.card .ty{display:none}
+.card .y{font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;color:var(--ink)}
+.sec{font-weight:300;font-size:18px;letter-spacing:.2em}
+.nav a{font-size:11px;letter-spacing:.14em}
+p:not(.mono){font-size:15px;line-height:1.7}
+.ptitle{font-weight:300;text-transform:uppercase;letter-spacing:.14em;font-size:30px;line-height:1.25}
