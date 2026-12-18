@@ -4,6 +4,7 @@ title_en: "New Alameda Providencia, Phase 2"
 year: 2015
 tipo: con
 orden: 48
+programa: [esp]
 portada: ./portada.jpg
 bajada: "Propuesta ganadora del concurso para remodelar el eje Alameda - Providencia. Trabajo colaborativo de LyonBosch + Martic, Groundlab y AECOM, con B+V Arquitectos como colaboradores."
 bajada_en: "Winning proposal for the redesign of the Alameda - Providencia axis. A collaboration between LyonBosch + Martic, Groundlab and AECOM, with B+V Arquitectos as collaborators."

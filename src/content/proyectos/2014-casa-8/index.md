@@ -4,6 +4,7 @@ title_en: "House 8"
 year: 2014
 tipo: arq
 orden: 60
+programa: [vu]
 portada: ./portada.jpg
 bajada: "El proyecto parte con un pie forzado: el cliente había comprado dos domos geodésicos, de 7,7 y 6 metros de diámetro. B+V propuso usarlos como lucarnas que llevan la luz natural al interior."
 bajada_en: "The project started with a constraint: the client had already bought two geodesic domes, 7.7 and 6 metres across. B+V turned them into skylights that bring daylight inside."

@@ -4,6 +4,7 @@ title_en: "Valdivia House"
 year: 2018
 tipo: arq
 orden: 33
+programa: [vu]
 portada: ./portada.jpg
 bajada: "Vivienda unifamiliar en el sector de Quitacalzón, Valdivia. Proyecto realizado en asociación con Pablo Schuster."
 bajada_en: "Single-family house in Quitacalzón, Valdivia. Developed with Pablo Schuster."
