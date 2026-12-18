@@ -1,4 +1,4 @@
-:root{--ink:#141414;--mute:#5E5E5E;--line:#E5E5E5;--soft:#F2F2F2;--blue:#54A6D6;--pad:clamp(20px,4vw,64px);--sans:'Inter',system-ui,sans-serif;--serif:'Newsreader',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+:root{--ink:#141414;--mute:#5E5E5E;--line:#E5E5E5;--soft:#F2F2F2;--blue:#54A6D6;--pad:clamp(30px,6vw,96px);--sans:'Inter',system-ui,sans-serif;--serif:'Newsreader',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -79,4 +79,4 @@ p:not(.mono){font-family:var(--serif);font-size-adjust:.5}
 p:not(.mono){font-size:15px;line-height:1.7}
 .ptitle{font-weight:300;text-transform:uppercase;letter-spacing:.14em;font-size:30px;line-height:1.25}
 .fil{font-size:11px;letter-spacing:.06em}
-.card .box .dot{position:absolute;left:10px;bottom:10px;z-index:1;width:7px;height:7px;box-shadow:0 0 0 2px #fff}
+.card .box .dot{position:absolute;left:10px;bottom:10px;z-index:1;width:7px;height:7px}
