@@ -19,6 +19,9 @@ const altLang = lang === 'es' ? 'en' : 'es';
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Analytics 4 -->
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-75GKEPZYY4"></script>
+<script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-75GKEPZYY4');</script>
 <title>{fullTitle}</title>
 <meta name="description" content={desc}>
 <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
