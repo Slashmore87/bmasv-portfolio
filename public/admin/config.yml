@@ -66,6 +66,8 @@ collections:
       - {label: Mandante, name: mandante, widget: string, required: false}
       - {label: Estado, name: estado, widget: string, required: false}
       - {label: Colaboradores, name: colaboradores, widget: string, required: false}
+      - {label: Fotografía (autor), name: fotografia, widget: string, required: false}
+      - {label: Fotografía (enlace a su sitio), name: fotografia_url, widget: string, required: false, hint: "Opcional, con https://"}
       - label: Imágenes
         name: imagenes
         widget: list

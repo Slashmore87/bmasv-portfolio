@@ -32,7 +32,7 @@ const ficha = [
   [s.anio, String(d.year)],
   [s.tipo, TIPOS[d.tipo][lang]],
   [s.programa, d.programa.map((k) => PROGRAMAS[k][lang]).join(', ')],
-  [s.ubicacion, d.ubicacion], [s.superficie, d.superficie], [s.mandante, d.mandante], [s.estado, d.estado], [s.colaboradores, d.colaboradores],
+  [s.ubicacion, d.ubicacion], [s.superficie, d.superficie], [s.mandante, d.mandante], [s.estado, d.estado], [s.colaboradores, d.colaboradores], [s.fotografia, d.fotografia],
 ].filter(([, v]) => v);
 const bajada = en ? d.bajada_en || d.bajada : d.bajada;
 ---
@@ -47,7 +47,7 @@ const bajada = en ? d.bajada_en || d.bajada : d.bajada;
       {bajada && <p style="margin:24px 0 0;font-size:17px;line-height:1.7;max-width:60ch;text-wrap:pretty">{bajada}</p>}
     </div>
     <dl style="margin:0;display:grid;grid-template-columns:140px 1fr;border-top:1px solid var(--ink);font-size:15px">
-      {ficha.map(([k, v]) => <><dt class="mono" style="font-size:12px;color:var(--mute);padding:12px 0;border-bottom:1px solid var(--line);text-transform:uppercase">{k}</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid var(--line)">{v}</dd></>)}
+      {ficha.map(([k, v]) => <><dt class="mono" style="font-size:12px;color:var(--mute);padding:12px 0;border-bottom:1px solid var(--line);text-transform:uppercase">{k}</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid var(--line)">{k === s.fotografia && d.fotografia_url ? <a href={d.fotografia_url} target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">{v} ↗</a> : v}</dd></>)}
     </dl>
   </div>
   <Galeria items={items} />
