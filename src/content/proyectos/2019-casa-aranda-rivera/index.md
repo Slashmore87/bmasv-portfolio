@@ -7,7 +7,7 @@ orden: 23
 programa: [vu]
 portada: ./portada.jpg
 fotografia: "Verónica Aguirre"
-fotografia_url: "https://www.instagram.com/_veroaguirre_/"
+fotografia_url: "https://www.instagram.com/a_ver_a/"
 bajada: "Encargo privado para ampliar una vivienda de los años 70. La solución reviste la construcción original con sistema EIFS, despeja el patio trasero y agrega un segundo piso."
 bajada_en: "Private commission to extend a 1970s house. The original building is clad with an EIFS system, the back yard is cleared and a second floor is added."
 imagenes:
