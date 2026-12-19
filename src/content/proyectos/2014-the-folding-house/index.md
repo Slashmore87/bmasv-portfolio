@@ -5,8 +5,9 @@ tipo: arq
 orden: 57
 programa: [vu]
 portada: ./portada.jpg
-bajada: "Vivienda en el proyecto inmobiliario Marina Golf Rapel. Las circulaciones se reducen al mínimo y la casa se articula en torno a una terraza central, como un manto que se pliega para formar circulaciones verticales y terrazas. Paisajismo de Camila Medina N. Fotografía de Rodolfo Lagos."
-bajada_en: "House in the Marina Golf Rapel development. Circulation is kept to a minimum and the house is organised around a central terrace, like a folding mantle that forms stairs and outdoor terraces. Landscape by Camila Medina N. Photography by Rodolfo Lagos."
+fotografia: "Rodolfo Lagos Bottai"
+bajada: "Vivienda en el proyecto inmobiliario Marina Golf Rapel. Las circulaciones se reducen al mínimo y la casa se articula en torno a una terraza central, como un manto que se pliega para formar circulaciones verticales y terrazas. Paisajismo de Camila Medina N."
+bajada_en: "House in the Marina Golf Rapel development. Circulation is kept to a minimum and the house is organised around a central terrace, like a folding mantle that forms stairs and outdoor terraces. Landscape by Camila Medina N."
 imagenes:
   - imagen: ./p01.gif
   - imagen: ./p01.jpg

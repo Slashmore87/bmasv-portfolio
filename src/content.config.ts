@@ -20,6 +20,8 @@ const proyectos = defineCollection({
       mandante: z.string().optional(),
       estado: z.string().optional(),
       colaboradores: z.string().optional(),
+      fotografia: z.string().optional(),
+      fotografia_url: z.string().url().optional(),
       imagenes: z
         .array(z.object({ imagen: image(), invertir: z.boolean().default(false) }))
         .default([]),
